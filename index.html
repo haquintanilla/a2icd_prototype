@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="sin-js">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
   <title>A2 Innovación en Construcción y Diseño, S.A. de C.V.</title>
+  <meta name="description" content="Proyectos ejecutivos de arquitectura e ingeniería, iluminación arquitectónica y fuentes de agua animadas en Monterrey.">
   <!-- Ícono del sitio (favicon): el hexágono A2 en la pestaña y junto a la dirección del navegador -->
   <link rel="icon" href="favicon.ico?v=3" sizes="16x16 32x32 48x48">
   <link rel="icon" type="image/png" sizes="192x192" href="img/icono-192.png?v=3">
@@ -15,432 +16,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..600&display=swap" rel="stylesheet">
-  <style>
-    /* Colores de cada parte de la página (las secciones usan grises provisionales) */
-    :root {
-      /* ROJO OFICIAL DE A2ICD (el rojo del logo). Todo lo rojo del sitio usa esta variable. */
-      --rojo-a2: #de0000;
-
-      /* Colores del header */
-      --header-fondo: #ffffff;
-      --header-texto: #000000;
-      --texto-menu: rgba(0, 0, 0, 0.8); /* menú del header: negro al 80 % */
-      --menu-linea: #808080;   /* líneas divisorias del menú (gris de la imagen de referencia) */
-      --menu-hover: var(--rojo-a2); /* texto del menú con el cursor encima */
-      --menu-oprimido: #ffffff; /* texto del menú mientras se oprime */
-      --menu-letra: 1rem;       /* tamaño del texto del menú (16 px; en celular, ver abajo) */
-
-      /* Grises provisionales de las secciones, de más oscuro a más claro. Todos son
-         lo bastante claros para texto negro (contraste de 11:1 o más; el mínimo
-         recomendado es 4.5:1 y el nivel más alto, 7:1). */
-      --gris-hero: #bdbdbd;
-      --gris-servicios: #cccccc;
-      --gris-proyectos: #d9d9d9;
-      --gris-nosotros: #e6e6e6;
-      --gris-contacto: #f2f2f2;
-      --texto-secciones: #000000;
-      --texto-claro: #ffffff;
-
-      /* Formulario de contacto */
-      --campo-fondo: #ffffff;
-      --campo-borde: #8a8a8a;   /* gris con contraste suficiente sobre blanco y sobre la sección */
-      --texto-suave: rgba(0, 0, 0, 0.8);
-
-      /* Colores del footer */
-      --footer-fondo: #2f2e2e;
-      --footer-dorado: #edc377;
-      --footer-rojo: var(--rojo-a2); /* nombre de la empresa */
-      /* Textos del footer con el estilo del menú: al 80 %, como el menú, pero en blanco
-         porque el fondo es oscuro (el negro del menú no se leería) */
-      --footer-texto-menu: rgba(255, 255, 255, 0.8);
-      --footer-icono: #949494;
-      --footer-icono-hover: #b8b8b8;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      /* SF Pro Display en Apple; Inter en Windows y Android */
-      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
-      font-weight: 400;
-      line-height: 1.5;
-    }
-    h1, h2 { font-weight: 600; margin: 0; letter-spacing: -0.02em; }
-
-    /* Contenedor centrado para el contenido de cada parte */
-    .contenedor {
-      width: 100%;
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 0 16px;
-    }
-
-    /* 1. HEADER con NAV */
-    header {
-      background: var(--header-fondo);
-      color: var(--header-texto);
-      padding: 16px 0;
-    }
-    header .contenedor {
-      /* Margen a los lados: a la mitad entre el original (contenido centrado en 1100 px)
-         y 24 px. Ej.: 65 px en una pantalla de 1280 px; 225 px en una de 1920 px. */
-      max-width: none;
-      padding: 0 max(20px, calc((100% - 1100px) / 4 + 20px));
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end; /* textos del menú abajo, a la altura de la base del logo */
-      gap: 12px 32px;
-    }
-    /* Logo del header (PNG con fondo transparente, con "S.A. de C.V."): 100 px de alto (unos 271 px de ancho).
-       La imagen es más grande (1058 × 390 px) para que se vea nítida en pantallas de alta definición. */
-    .marca { display: block; line-height: 0; }
-    .marca img { display: block; height: 100px; width: auto; }
-    /* Menú alineado a la derecha (también en celular), con líneas divisorias verticales
-       entre opciones, como en la imagen de referencia. Las líneas sobresalen arriba y abajo
-       del texto (--menu-py); el margen negativo deja el texto a la altura de la base del logo. */
-    nav {
-      --menu-py: 12px;                       /* cuánto sobresalen las líneas arriba y abajo */
-      --menu-px: clamp(16px, 2.5vw, 36px);   /* espacio entre el texto y la línea */
-      font-size: var(--menu-letra);
-      margin-left: auto;
-      margin-bottom: calc(-1 * var(--menu-py));
-    }
-    nav ul {
-      display: flex;
-      justify-content: flex-end;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-    nav li + li { border-left: 1px solid var(--menu-linea); }
-    nav a {
-      display: block;
-      padding: var(--menu-py) var(--menu-px);
-      font-weight: 500;
-      color: var(--texto-menu);
-      text-decoration: none;
-      white-space: nowrap;
-      transition: color 0.2s;
-    }
-    nav li:first-child a { padding-left: 0; }
-    nav li:last-child a { padding-right: 0; }
-    /* Rojo mientras el cursor está encima (solo con mouse: en celular no hay cursor
-       y el rojo se quedaría pegado después de tocar) */
-    @media (hover: hover) {
-      nav a:hover { color: var(--menu-hover); }
-    }
-    nav a:focus-visible { color: var(--menu-hover); }
-    /* Blanco mientras se oprime */
-    nav a:active { color: var(--menu-oprimido); transition: none; }
-    /* En celular: letra y espacios un poco más chicos para que quepa en un renglón */
-    @media (max-width: 720px) {
-      :root { --menu-letra: min(1rem, 4.2vw); }
-      header .contenedor { padding: 0 16px 0 8px; } /* logo más a la izquierda: 8 px */
-      nav {
-        --menu-py: 8px;
-        --menu-px: 2.6vw;
-        margin-top: calc(-1 * var(--menu-py));
-      }
-    }
-
-    /* 2. MAIN con sus 5 secciones */
-    section {
-      min-height: 50vh;
-      display: flex;
-      align-items: center;
-      padding: 64px 0;
-    }
-    section h2 { font-size: clamp(1.75rem, 5vw, 3rem); }
-
-    #hero {
-      min-height: 80vh;
-      background: var(--gris-hero);
-      color: var(--texto-secciones);
-      text-align: center;
-    }
-    .etiqueta {
-      margin: 0 0 12px;
-      font-size: 1.25rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-    }
-    #hero h1 {
-      font-size: clamp(2rem, 8vw, 4.5rem);
-      line-height: 1.1;
-      max-width: 14em;
-      margin: 0 auto;
-      text-wrap: balance;
-    }
-    #servicios { background: var(--gris-servicios); color: var(--texto-secciones); }
-    #proyectos { background: var(--gris-proyectos); color: var(--texto-secciones); }
-    #nosotros  { background: var(--gris-nosotros);  color: var(--texto-secciones); }
-    #contacto  { background: var(--gris-contacto);  color: var(--texto-secciones); }
-
-    /* FORMULARIO DE CONTACTO (sección Contacto) */
-    [hidden] { display: none !important; }
-    .contacto-intro {
-      margin: 16px 0 32px;
-      max-width: 40rem;
-      font-size: 1.125rem;
-    }
-    .formulario {
-      display: grid;
-      grid-template-columns: 1fr 1fr;   /* nombre y mensaje a lo ancho; correo y teléfono lado a lado */
-      gap: 20px 24px;
-      max-width: 46rem;
-    }
-    .campo-ancho { grid-column: 1 / -1; }
-    .campo label {
-      display: block;
-      margin-bottom: 6px;
-      font-weight: 500;
-    }
-    .campo input,
-    .campo textarea {
-      display: block;
-      width: 100%;
-      padding: 12px 14px;
-      font: inherit;
-      font-size: 1rem; /* 16 px: en iPhone evita que la página se acerque al escribir */
-      color: var(--texto-secciones);
-      background: var(--campo-fondo);
-      border: 1px solid var(--campo-borde);
-      border-radius: 2px;
-      transition: border-color 0.2s;
-    }
-    .campo textarea { min-height: 9rem; resize: vertical; }
-    /* Campo en el que se está escribiendo: línea roja */
-    .campo input:focus,
-    .campo textarea:focus {
-      border-color: var(--rojo-a2);
-      outline: 1px solid var(--rojo-a2);
-      outline-offset: 0;
-    }
-    /* Campo con un dato que falta o está mal: línea roja y aviso debajo */
-    .campo [aria-invalid="true"] { border-color: var(--rojo-a2); }
-    .campo-error {
-      margin: 6px 0 0;
-      color: var(--rojo-a2);
-      font-size: 0.9375rem;
-    }
-    .campo-error:empty { display: none; }
-    /* Campo trampa contra spam: fuera de la pantalla */
-    .campo-trampa {
-      position: absolute;
-      left: -10000px;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-    }
-    .formulario-pie {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px 32px;
-    }
-    .aviso-privacidad {
-      flex: 1 1 22rem;
-      margin: 0;
-      font-size: 0.9375rem;
-      color: var(--texto-suave);
-    }
-    .aviso-privacidad a { color: inherit; transition: color 0.2s; }
-    @media (hover: hover) {
-      .aviso-privacidad a:hover { color: var(--rojo-a2); }
-    }
-    /* Botón: rojo oficial con texto blanco (contraste 5.1:1); negro con el cursor encima */
-    .boton {
-      padding: 14px 32px;
-      font: inherit;
-      font-weight: 500;
-      color: #ffffff;
-      background: var(--rojo-a2);
-      border: 1px solid var(--rojo-a2);
-      border-radius: 2px;
-      cursor: pointer;
-      transition: background-color 0.2s, border-color 0.2s, color 0.2s;
-    }
-    @media (hover: hover) {
-      .boton:hover { background: #000000; border-color: #000000; }
-    }
-    .boton:focus-visible { outline: 2px solid #000000; outline-offset: 3px; }
-    .boton:active { background: var(--footer-fondo); border-color: var(--footer-fondo); transition: none; }
-    .boton[disabled] { opacity: 0.6; cursor: progress; }
-    .boton-secundario {
-      margin-top: 16px;
-      color: #000000;
-      background: transparent;
-      border-color: #000000;
-    }
-    @media (hover: hover) {
-      .boton-secundario:hover { color: #ffffff; }
-    }
-    .boton-secundario:active { color: #ffffff; }
-    /* Aviso general (por ejemplo, sin conexión): caja blanca con línea roja */
-    .formulario-estado {
-      margin: 0;
-      padding: 12px 16px;
-      background: var(--campo-fondo);
-      border-left: 4px solid var(--rojo-a2);
-    }
-    .formulario-estado:empty { padding: 0; border: 0; } /* vacío pero presente, para lectores de pantalla */
-    /* Mensaje de "Gracias" después de enviar */
-    .formulario-gracias {
-      max-width: 46rem;
-      padding: 24px;
-      background: var(--campo-fondo);
-      border-left: 4px solid var(--footer-fondo);
-    }
-    .formulario-gracias:focus { outline: none; }
-    .formulario-gracias p { margin: 0; }
-    .formulario-gracias .gracias-titulo {
-      margin-bottom: 4px;
-      font-size: 1.5rem;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-    }
-    @media (max-width: 720px) {
-      .formulario { grid-template-columns: 1fr; }
-      .formulario-pie .boton { width: 100%; }
-    }
-
-    /* 3. FOOTER */
-    footer {
-      background: var(--footer-fondo);
-      color: var(--texto-claro);
-      padding: 56px 0;
-      font-size: clamp(1.0625rem, 1.8vw, 1.375rem);
-      line-height: 1.5;
-    }
-    footer p { margin: 0; }
-    footer a { color: inherit; }
-
-    /* Acomodo en computadora: dos columnas, casi todo a la derecha */
-    .pie {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      grid-template-areas:
-        ".     marca"
-        "redes direccion"
-        "legal legal";
-      row-gap: 64px;
-      column-gap: 32px;
-    }
-    .pie-marca {
-      grid-area: marca;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      text-align: right;
-    }
-    /* Logo del footer: el mismo hexágono rojo A2 del ícono del navegador (barrita roja),
-       delineado por fuera con una línea blanca de ≈1 px (en total 102 px de alto).
-       Interior blanco; el resto del fondo, transparente.
-       La imagen está al triple (264 × 306 px) para verse nítida en pantallas de alta definición. */
-    .pie-logo {
-      display: block;
-      height: 102px;
-      width: auto;
-      margin-bottom: 32px;
-    }
-    .pie-nombre {
-      color: var(--footer-rojo);
-      font-size: clamp(1.375rem, 2.6vw, 1.875rem);
-      font-weight: 600;
-      line-height: 1.2;
-      letter-spacing: -0.01em;
-      text-wrap: balance;
-    }
-    .pie-lema { margin-top: 4px; }
-
-    .pie-redes { grid-area: redes; align-self: start; }
-    .pie-redes ul {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      margin: 0 0 16px;
-      padding: 0;
-      list-style: none;
-    }
-    .pie-redes a {
-      display: grid;
-      place-items: center;
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      background: var(--footer-icono);
-      transition: background-color 0.2s;
-    }
-    .pie-redes a:hover, .pie-redes a:focus-visible { background: var(--footer-icono-hover); }
-    .pie-redes svg { width: 28px; height: 28px; fill: var(--footer-fondo); }
-    /* El logo de Facebook ya es un círculo: se dibuja completo en gris */
-    .pie-redes a.red-facebook { background: none; }
-    .pie-redes a.red-facebook svg { width: 56px; height: 56px; fill: var(--footer-icono); transition: fill 0.2s; }
-    .pie-redes a.red-facebook:hover svg, .pie-redes a.red-facebook:focus-visible svg { fill: var(--footer-icono-hover); }
-
-    .pie-direccion {
-      grid-area: direccion;
-      font-style: normal;
-      text-align: right;
-    }
-    /* Teléfono y correo: se pueden tocar para llamar o escribir */
-    .pie-direccion a { white-space: nowrap; }
-
-    .pie-legal { grid-area: legal; text-align: right; }
-    .pie-legal .pie-descripcion {
-      max-width: clamp(40rem, 68vw, 52rem); /* el mismo ancho que antes */
-      margin-left: auto;
-      text-wrap: pretty;
-    }
-    .pie-legal .pie-copy { margin-top: 16px; }
-
-    /* Textos del footer con las mismas características del texto del menú del header:
-       mismo tamaño (--menu-letra), Medium (500) y al 80 % (en blanco por el fondo oscuro).
-       No aplica al nombre en rojo ni a la frase debajo de los íconos de redes. */
-    .pie-lema,
-    .pie-direccion,
-    .pie-legal .pie-descripcion,
-    .pie-legal .pie-copy {
-      font-size: var(--menu-letra);
-      font-weight: 500;
-      line-height: 1.5;
-      color: var(--footer-texto-menu);
-    }
-    /* Teléfono, correo y "Suscribir", como el menú: rojo con el cursor encima
-       (solo con mouse) y blanco mientras se oprime */
-    .pie-direccion a, .pie-legal a { text-decoration: none; transition: color 0.2s; }
-    @media (hover: hover) {
-      .pie-direccion a:hover, .pie-legal a:hover { color: var(--menu-hover); }
-    }
-    .pie-direccion a:focus-visible, .pie-legal a:focus-visible { color: var(--menu-hover); }
-    .pie-direccion a:active, .pie-legal a:active { color: var(--menu-oprimido); transition: none; }
-
-    /* Acomodo en celular: una sola columna, centrada */
-    @media (max-width: 720px) {
-      footer { padding: 48px 0; }
-      .pie {
-        grid-template-columns: 1fr;
-        grid-template-areas: "marca" "direccion" "redes" "legal";
-        row-gap: 40px;
-        text-align: center;
-      }
-      .pie-marca { align-items: center; text-align: center; }
-      .pie-logo { margin-bottom: 24px; }
-      .pie-direccion, .pie-legal { text-align: center; }
-      .pie-legal .pie-descripcion { margin: 0 auto; }
-      .pie-redes ul { justify-content: center; gap: 12px; }
-      /* En celular, "Suscribir" va en su propia línea, sin la barra */
-      .pie-separador { display: none; }
-      .pie-legal .pie-copy a { display: block; margin-top: 4px; }
-    }
-  </style>
+  <!-- Estilos de todo el sitio -->
+  <link rel="stylesheet" href="css/estilos.css?v=1">
   <script>
     /* Al recargar la página, empezar siempre hasta arriba, con el header pegado a la barra
        del navegador. Sin esto, el navegador regresa a donde estaba la página o salta a la
-       sección del menú que quedó en la dirección (por ejemplo #servicios).
+       sección que quedó en la dirección (por ejemplo #contacto).
        Un enlace compartido a una sección (por ejemplo …/#contacto) sigue funcionando. */
     (function () {
       if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -464,16 +45,51 @@
 </head>
 <body>
 
-  <!-- 1. HEADER -->
+  <!-- 1. HEADER (igual en todas las páginas: si lo cambias, cámbialo en todas) -->
   <header>
     <div class="contenedor">
-      <!-- El logo regresa al principio de la página (header pegado arriba) -->
+      <!-- El logo lleva al inicio (en el inicio, regresa hasta arriba) -->
       <a class="marca" href="#top"><img src="img/logo-a2.png?v=7" alt="A2 Innovación en Construcción y Diseño, S.A. de C.V." width="1058" height="390"></a>
-      <nav aria-label="Menú principal">
-        <ul>
-          <li><a href="#servicios">Servicios</a></li>
-          <li><a href="#proyectos">Proyectos</a></li>
-          <li><a href="#nosotros">Nosotros</a></li>
+      <nav class="menu" aria-label="Menú principal">
+        <ul class="menu-principal">
+          <li class="con-submenu">
+            <a class="menu-servicios" href="servicios/" aria-expanded="false" aria-controls="menu-servicios">Servicios<span class="flecha" aria-hidden="true"></span></a>
+            <!-- Menú de Servicios: las 4 líneas de negocio -->
+            <div class="megamenu" id="menu-servicios">
+              <div class="megamenu-columnas">
+              <div class="megamenu-grupo">
+                <p class="megamenu-tipo">Servicio integral</p>
+                <a class="megamenu-titulo" href="servicios/proyecto-ejecutivo.html">Proyecto ejecutivo integral</a>
+                <p class="megamenu-desc">Arquitectura e ingenierías coordinadas por un solo equipo.</p>
+              </div>
+              <div class="megamenu-grupo">
+                <p class="megamenu-tipo">Por especialidad</p>
+                <a class="megamenu-titulo" href="servicios/ingenierias.html">Ingenierías</a>
+                <ul class="megamenu-lista">
+                  <li><a href="servicios/ingenieria-estructural.html">Estructural</a></li>
+                  <li><a href="servicios/ingenieria-electrica.html">Eléctrica</a></li>
+                  <li><a href="servicios/ingenieria-mecanica.html">Mecánica</a></li>
+                  <li><a href="servicios/ingenieria-hidrosanitaria.html">Hidrosanitaria</a></li>
+                  <li><a href="servicios/sistemas-especiales.html">Sistemas especiales</a></li>
+                  <li><a href="servicios/domotica.html">Domótica</a></li>
+                </ul>
+              </div>
+              <div class="megamenu-grupo">
+                <p class="megamenu-tipo">División</p>
+                <a class="megamenu-titulo" href="iluminacion/">Iluminación arquitectónica</a>
+                <p class="megamenu-desc">Diseño de luz para interiores, fachadas y exteriores.</p>
+              </div>
+              <div class="megamenu-grupo">
+                <p class="megamenu-tipo">División</p>
+                <a class="megamenu-titulo" href="fuentes/">Fuentes de agua animadas</a>
+                <p class="megamenu-desc">Chorros, luces y música coordinados.</p>
+              </div>
+              </div>
+              <p class="megamenu-pie"><a href="servicios/">Ver todos los servicios</a></p>
+            </div>
+          </li>
+          <li><a href="proyectos/">Proyectos</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
           <li><a href="#contacto">Contacto</a></li>
         </ul>
       </nav>
@@ -481,7 +97,7 @@
   </header>
 
   <!-- 2. MAIN -->
-  <main>
+  <main class="inicio">
     <section id="hero">
       <div class="contenedor">
         <p class="etiqueta">Hero</p>
@@ -492,18 +108,95 @@
     <section id="servicios">
       <div class="contenedor">
         <h2>Qué hacemos - Servicios</h2>
+        <p class="seccion-intro">Cuatro líneas de negocio: el proyecto ejecutivo completo, cada ingeniería por separado y dos divisiones especializadas.</p>
+      <div class="tarjetas tarjetas-4">
+        <article class="tarjeta">
+          <p class="tarjeta-tipo">Servicio integral</p>
+          <h3><a href="servicios/proyecto-ejecutivo.html">Proyecto ejecutivo integral</a></h3>
+          <p>Arquitectura e ingenierías coordinadas por un solo equipo, listas para tramitar, cotizar y construir.</p>
+          <span class="tarjeta-mas" aria-hidden="true">Conoce más →</span>
+        </article>
+        <article class="tarjeta">
+          <p class="tarjeta-tipo">Por especialidad</p>
+          <h3><a href="servicios/ingenierias.html">Ingenierías</a></h3>
+          <p>Cada ingeniería por separado, por ejemplo si ya tienes el proyecto arquitectónico.</p>
+          <ul class="chips" aria-label="Especialidades">
+            <li><a href="servicios/ingenieria-estructural.html">Estructural</a></li>
+            <li><a href="servicios/ingenieria-electrica.html">Eléctrica</a></li>
+            <li><a href="servicios/ingenieria-mecanica.html">Mecánica</a></li>
+            <li><a href="servicios/ingenieria-hidrosanitaria.html">Hidrosanitaria</a></li>
+            <li><a href="servicios/sistemas-especiales.html">Sistemas especiales</a></li>
+            <li><a href="servicios/domotica.html">Domótica</a></li>
+          </ul>
+          <span class="tarjeta-mas" aria-hidden="true">Conoce más →</span>
+        </article>
+        <article class="tarjeta">
+          <p class="tarjeta-tipo">División</p>
+          <h3><a href="iluminacion/">Iluminación arquitectónica</a></h3>
+          <p>Diseño de luz que resalta la arquitectura y crea ambientes en interiores, fachadas y exteriores.</p>
+          <span class="tarjeta-mas" aria-hidden="true">Conoce más →</span>
+        </article>
+        <article class="tarjeta">
+          <p class="tarjeta-tipo">División</p>
+          <h3><a href="fuentes/">Fuentes de agua animadas</a></h3>
+          <p>Fuentes con chorros, luces y música coordinados para plazas, desarrollos y centros comerciales.</p>
+          <span class="tarjeta-mas" aria-hidden="true">Conoce más →</span>
+        </article>
+      </div>
+        <a class="enlace-mas" href="servicios/">Ver todos los servicios</a>
       </div>
     </section>
 
     <section id="proyectos">
       <div class="contenedor">
         <h2>Qué hemos hecho - Proyectos</h2>
+        <p class="seccion-intro">Algunos proyectos destacados. (Ejemplos provisionales: se sustituirán con proyectos reales de A2ICD.)</p>
+        <div class="tarjetas">
+          <article class="proyecto" data-lineas="proyecto-ejecutivo ingenierias iluminacion fuentes">
+            <div class="proyecto-foto" aria-hidden="true">Foto del proyecto</div>
+            <div class="proyecto-cuerpo">
+              <h3>Hotel urbano (ejemplo)</h3>
+              <p class="proyecto-sector">Hotelería</p>
+              <ul class="chips" aria-label="Qué hizo A2">
+                <li><span>Proyecto ejecutivo</span></li>
+                <li><span>Ingenierías</span></li>
+                <li><span>Iluminación</span></li>
+                <li><span>Fuentes animadas</span></li>
+              </ul>
+            </div>
+          </article>
+          <article class="proyecto" data-lineas="fuentes iluminacion">
+            <div class="proyecto-foto" aria-hidden="true">Foto del proyecto</div>
+            <div class="proyecto-cuerpo">
+              <h3>Plaza pública con fuente (ejemplo)</h3>
+              <p class="proyecto-sector">Espacio público</p>
+              <ul class="chips" aria-label="Qué hizo A2">
+                <li><span>Fuentes animadas</span></li>
+                <li><span>Iluminación</span></li>
+              </ul>
+            </div>
+          </article>
+          <article class="proyecto" data-lineas="proyecto-ejecutivo ingenierias">
+            <div class="proyecto-foto" aria-hidden="true">Foto del proyecto</div>
+            <div class="proyecto-cuerpo">
+              <h3>Edificio de oficinas (ejemplo)</h3>
+              <p class="proyecto-sector">Corporativo</p>
+              <ul class="chips" aria-label="Qué hizo A2">
+                <li><span>Proyecto ejecutivo</span></li>
+                <li><span>Ingenierías</span></li>
+              </ul>
+            </div>
+          </article>
+        </div>
+        <a class="enlace-mas" href="proyectos/">Ver todos los proyectos</a>
       </div>
     </section>
 
     <section id="nosotros">
       <div class="contenedor">
         <h2>Por qué elegirnos - Nosotros</h2>
+        <p class="seccion-intro">Arquitectura, ingenierías, iluminación y fuentes bajo un mismo equipo, para que tu proyecto llegue a obra completo, revisado y sin sorpresas.</p>
+        <a class="enlace-mas" href="nosotros.html">Conoce más sobre nosotros</a>
       </div>
     </section>
 
@@ -512,7 +205,8 @@
         <h2>Contacto</h2>
         <p class="contacto-intro">Cuéntanos de tu proyecto y tus necesidades y te responderemos pronto. Todos los campos son obligatorios.</p>
 
-        <!-- Formulario de contacto: lo recibe enviar.php y lo manda por correo desde sender@a2icd.com a info@a2icd.com -->
+        <!-- Formulario de contacto: lo recibe enviar.php y lo manda por correo desde sender@a2icd.com a info@a2icd.com.
+             Las reglas de los campos están en js/formulario.js y en enviar.php (si cambias una, cambia las dos). -->
         <form class="formulario" id="formulario-contacto" action="enviar.php" method="post" accept-charset="UTF-8">
           <div class="campo campo-ancho">
             <label for="f-nombre">Nombre</label>
@@ -528,6 +222,19 @@
             <label for="f-telefono">Teléfono</label>
             <input id="f-telefono" name="telefono" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" required aria-describedby="e-telefono">
             <p class="campo-error" id="e-telefono"></p>
+          </div>
+          <!-- ¿Qué te interesa?: aparece en el asunto del correo. Los botones de cada página llegan con la opción ya elegida (?interes=…) -->
+          <div class="campo campo-ancho">
+            <label for="f-interes">¿Qué te interesa?</label>
+            <select id="f-interes" name="interes" required aria-describedby="e-interes">
+              <option value="">Elige una opción</option>
+              <option value="proyecto-ejecutivo">Proyecto ejecutivo integral</option>
+              <option value="ingenierias">Ingenierías</option>
+              <option value="iluminacion">Iluminación arquitectónica</option>
+              <option value="fuentes">Fuentes de agua animadas</option>
+              <option value="otro">Otro / aún no lo sé</option>
+            </select>
+            <p class="campo-error" id="e-interes"></p>
           </div>
           <div class="campo campo-ancho">
             <label for="f-mensaje">Mensaje</label>
@@ -561,10 +268,21 @@
     </section>
   </main>
 
-  <!-- 3. FOOTER -->
+  <!-- 3. FOOTER (igual en todas las páginas: si lo cambias, cámbialo en todas) -->
   <!-- Textos provisionales: se cambiarán por los definitivos -->
   <footer>
     <div class="contenedor pie">
+
+      <nav class="pie-enlaces" aria-label="Enlaces del sitio">
+        <ul>
+          <li><a href="servicios/proyecto-ejecutivo.html">Proyecto ejecutivo integral</a></li>
+          <li><a href="servicios/ingenierias.html">Ingenierías</a></li>
+          <li><a href="iluminacion/">Iluminación arquitectónica</a></li>
+          <li><a href="fuentes/">Fuentes de agua animadas</a></li>
+          <li><a href="proyectos/">Proyectos</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+        </ul>
+      </nav>
 
       <div class="pie-marca">
         <img class="pie-logo" src="img/logo-a2-hexagono.png?v=6" alt="Logotipo de A2ICD" width="264" height="306">
@@ -615,119 +333,8 @@
     </div>
   </footer>
 
-  <script>
-    /* FORMULARIO DE CONTACTO: revisa los datos, los envía sin recargar la página
-       y muestra el resultado. Sin JavaScript el formulario se envía igual
-       y enviar.php muestra una página con el resultado. */
-    (function () {
-      var form = document.getElementById('formulario-contacto');
-      if (!form || !window.fetch || !window.FormData) return;
-      var gracias = document.getElementById('contacto-gracias');
-      var estado = form.querySelector('.formulario-estado');
-      var boton = form.querySelector('button[type="submit"]');
-      var textoBoton = boton.textContent;
-      var respaldo = 'escríbenos a info@a2icd.com o llámanos al +52 81 8348 7625';
-      var inicio = Date.now();
-      form.noValidate = true; /* los avisos los muestra la página, en español */
-
-      /* Las mismas reglas que revisa enviar.php en el servidor */
-      var reglas = {
-        nombre: function (v) { return v ? '' : 'Escribe tu nombre.'; },
-        correo: function (v) {
-          if (!v) return 'Escribe tu correo.';
-          return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? ''
-            : 'Revisa tu correo; parece incompleto (ejemplo: nombre@empresa.com).';
-        },
-        telefono: function (v) {
-          if (!v) return 'Escribe tu teléfono.';
-          var digitos = v.replace(/\D/g, '').length;
-          return /^\+?[0-9 ()\-.]+$/.test(v) && digitos >= 10 && digitos <= 15 ? ''
-            : 'Revisa tu teléfono: debe tener 10 dígitos (o la lada del país y el número).';
-        },
-        mensaje: function (v) { return v ? '' : 'Escribe tu mensaje.'; }
-      };
-
-      function marcar(nombre, texto) {
-        var campo = form.elements[nombre];
-        var aviso = document.getElementById('e-' + nombre);
-        if (!campo || !aviso) return false;
-        aviso.textContent = texto || '';
-        if (texto) campo.setAttribute('aria-invalid', 'true');
-        else campo.removeAttribute('aria-invalid');
-        return true;
-      }
-
-      /* Revisa todo; regresa el primer campo con problema (o null) */
-      function revisar() {
-        var primero = null;
-        Object.keys(reglas).forEach(function (n) {
-          var texto = reglas[n](form.elements[n].value.trim());
-          marcar(n, texto);
-          if (texto && !primero) primero = form.elements[n];
-        });
-        return primero;
-      }
-
-      /* Un campo marcado se vuelve a revisar mientras se corrige (no al salir de él:
-         el aviso desaparecería al oprimir Enviar, el botón se movería y el clic se perdería) */
-      Object.keys(reglas).forEach(function (n) {
-        form.elements[n].addEventListener('input', function () {
-          if (this.getAttribute('aria-invalid') === 'true') marcar(n, reglas[n](this.value.trim()));
-        });
-      });
-
-      form.addEventListener('submit', function (evento) {
-        evento.preventDefault();
-        estado.textContent = '';
-        var primero = revisar();
-        if (primero) { primero.focus(); return; }
-
-        form.elements.tiempo.value = ((Date.now() - inicio) / 1000).toFixed(1);
-        var nombre = form.elements.nombre.value.trim().split(/\s+/)[0];
-        boton.disabled = true;
-        boton.textContent = 'Enviando…';
-
-        fetch(form.action, {
-          method: 'POST',
-          body: new FormData(form),
-          headers: { 'Accept': 'application/json' }
-        })
-          .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
-          .then(function (res) {
-            if (res.ok) {
-              gracias.querySelector('.gracias-titulo').textContent = '¡Gracias, ' + nombre + '!';
-              form.reset();
-              form.hidden = true;
-              gracias.hidden = false;
-              gracias.focus();
-              return;
-            }
-            var errores = res.errores || {};
-            var hayCampo = false;
-            Object.keys(errores).forEach(function (n) {
-              if (marcar(n, errores[n]) && !hayCampo) { form.elements[n].focus(); hayCampo = true; }
-            });
-            if (!hayCampo) {
-              estado.textContent = res.mensaje || ('No pudimos enviar tu mensaje. Intenta de nuevo o ' + respaldo + '.');
-            }
-          })
-          .catch(function () {
-            estado.textContent = 'No hubo conexión con el servidor. Intenta de nuevo o ' + respaldo + '.';
-          })
-          .then(function () {
-            boton.disabled = false;
-            boton.textContent = textoBoton;
-          });
-      });
-
-      document.getElementById('otro-mensaje').addEventListener('click', function () {
-        gracias.hidden = true;
-        form.hidden = false;
-        inicio = Date.now();
-        form.elements.nombre.focus();
-      });
-    })();
-  </script>
+  <script src="js/menu.js?v=1"></script>
+  <script src="js/formulario.js?v=1"></script>
 
 </body>
 </html>

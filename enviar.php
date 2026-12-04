@@ -1,7 +1,7 @@
 <?php
 /*
  * FORMULARIO DE CONTACTO DE A2ICD
- * Recibe los datos de la sección Contacto (nombre, correo, teléfono y mensaje)
+ * Recibe los datos de la sección Contacto (nombre, correo, teléfono, interés y mensaje)
  * y los envía por correo con PHPMailer, por el SMTP de Titan:
  * se envían DESDE sender@a2icd.com y llegan A info@a2icd.com.
  *
@@ -53,6 +53,16 @@ const LARGO_MAXIMO = [
 ];
 
 const SEGUNDOS_MINIMOS = 3; // llenar el formulario en menos tiempo = programa automático
+
+// Opciones de "¿Qué te interesa?" (las mismas del formulario en index.html).
+// El nombre aparece en el asunto del correo para saber a quién le toca.
+const INTERESES = [
+    'proyecto-ejecutivo' => 'Proyecto ejecutivo integral',
+    'ingenierias'        => 'Ingenierías',
+    'iluminacion'        => 'Iluminación arquitectónica',
+    'fuentes'            => 'Fuentes de agua animadas',
+    'otro'               => 'Otro / aún no lo sé',
+];
 
 $AJUSTES = [
     'smtp_servidor'    => 'smtp.titan.email',
@@ -176,6 +186,7 @@ function parrafos(string $campo): string
 $nombre   = renglon('nombre');
 $correo   = renglon('correo');
 $telefono = renglon('telefono');
+$interes  = renglon('interes');
 $mensaje  = parrafos('mensaje');
 
 /* ---------- Anti-spam (no se le avisa al programa que fue detectado) ---------- */
@@ -215,6 +226,10 @@ if ($telefono === '') {
     || !preg_match('/^\+?[0-9 ()\-.]+$/', $telefono)
     || strlen($digitos) < 10 || strlen($digitos) > 15) {
     $errores['telefono'] = 'Revisa tu teléfono: debe tener 10 dígitos (o la lada del país y el número).';
+}
+
+if (!array_key_exists($interes, INTERESES)) {
+    $errores['interes'] = 'Elige qué te interesa.';
 }
 
 if ($mensaje === '') {
@@ -316,16 +331,19 @@ function fecha_monterrey(): string
 
 $sitio = preg_replace('/[^a-z0-9.\-:]/i', '', (string) ($_SERVER['HTTP_HOST'] ?? 'el sitio web'));
 
+$interes_nombre = INTERESES[$interes];
+
 $cuerpo = "Nuevo mensaje del formulario de contacto de {$sitio}\n\n"
     . "Nombre:   {$nombre}\n"
     . "Correo:   {$correo}\n"
     . "Teléfono: {$telefono}\n"
+    . "Interés:  {$interes_nombre}\n"
     . 'Fecha:    ' . fecha_monterrey() . "\n\n"
     . "Mensaje:\n{$mensaje}\n\n"
     . "--\n"
     . "Para contestar, usa \"Responder\": la respuesta le llega directo a {$nombre} ({$correo}).\n";
 
-$asunto = 'Mensaje del sitio web: ' . mb_substr($nombre, 0, 60);
+$asunto = 'Mensaje del sitio web (' . $interes_nombre . '): ' . mb_substr($nombre, 0, 60);
 
 $correo_salida = new PHPMailer(true);
 try {

@@ -1,0 +1,839 @@
+/* ESTILOS DEL SITIO DE A2ICD (todas las páginas usan este archivo).
+   Si cambias este archivo, sube el número ?v= en el <link> de cada página
+   para que los navegadores dejen la versión anterior. */
+
+/* Colores de cada parte de la página (las secciones usan grises provisionales) */
+:root {
+  /* ROJO OFICIAL DE A2ICD (el rojo del logo). Todo lo rojo del sitio usa esta variable. */
+  --rojo-a2: #de0000;
+
+  /* Colores del header */
+  --header-fondo: #ffffff;
+  --header-texto: #000000;
+  --texto-menu: rgba(0, 0, 0, 0.8); /* menú del header: negro al 80 % */
+  --menu-linea: #808080;   /* líneas divisorias del menú (gris de la imagen de referencia) */
+  --menu-hover: var(--rojo-a2); /* texto del menú con el cursor encima */
+  --menu-oprimido: #ffffff; /* texto del menú mientras se oprime */
+  --menu-letra: 1rem;       /* tamaño del texto del menú (16 px; en celular, ver abajo) */
+  /* Margen a los lados del header (y del menú de Servicios): a la mitad entre el original
+     (contenido centrado en 1100 px) y 24 px. Ej.: 65 px en 1280 px; 225 px en 1920 px. */
+  --header-lados: max(20px, calc((100% - 1100px) / 4 + 20px));
+
+  /* Grises provisionales de las secciones, de más oscuro a más claro. Todos son
+     lo bastante claros para texto negro (contraste de 11:1 o más; el mínimo
+     recomendado es 4.5:1 y el nivel más alto, 7:1). */
+  --gris-hero: #bdbdbd;
+  --gris-servicios: #cccccc;
+  --gris-proyectos: #d9d9d9;
+  --gris-nosotros: #e6e6e6;
+  --gris-contacto: #f2f2f2;
+  --texto-secciones: #000000;
+  --texto-claro: #ffffff;
+
+  /* Tarjetas, listas y textos secundarios de las páginas interiores */
+  --linea-suave: #d9d9d9;
+  --texto-gris: rgba(0, 0, 0, 0.65);
+
+  /* Formulario de contacto */
+  --campo-fondo: #ffffff;
+  --campo-borde: #8a8a8a;   /* gris con contraste suficiente sobre blanco y sobre la sección */
+  --texto-suave: rgba(0, 0, 0, 0.8);
+
+  /* Colores del footer */
+  --footer-fondo: #2f2e2e;
+  --footer-dorado: #edc377;
+  --footer-rojo: var(--rojo-a2); /* nombre de la empresa */
+  /* Textos del footer con el estilo del menú: al 80 %, como el menú, pero en blanco
+     porque el fondo es oscuro (el negro del menú no se leería) */
+  --footer-texto-menu: rgba(255, 255, 255, 0.8);
+  --footer-icono: #949494;
+  --footer-icono-hover: #b8b8b8;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  /* SF Pro Display en Apple; Inter en Windows y Android */
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  font-weight: 400;
+  line-height: 1.5;
+}
+h1, h2, h3 { font-weight: 600; margin: 0; letter-spacing: -0.02em; }
+[hidden] { display: none !important; }
+
+/* Contenedor centrado para el contenido de cada parte */
+.contenedor {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* 1. HEADER con NAV */
+header {
+  position: relative; /* el menú de Servicios se abre debajo del header, a todo lo ancho */
+  z-index: 20;
+  background: var(--header-fondo);
+  color: var(--header-texto);
+  padding: 16px 0;
+}
+header .contenedor {
+  max-width: none;
+  padding: 0 var(--header-lados);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end; /* textos del menú abajo, a la altura de la base del logo */
+  gap: 12px 32px;
+}
+/* Logo del header (PNG con fondo transparente, con "S.A. de C.V."): 100 px de alto (unos 271 px de ancho).
+   La imagen es más grande (1058 × 390 px) para que se vea nítida en pantallas de alta definición. */
+.marca { display: block; line-height: 0; }
+.marca img { display: block; height: 100px; width: auto; }
+/* Menú alineado a la derecha (también en celular), con líneas divisorias verticales
+   entre opciones, como en la imagen de referencia. Las líneas sobresalen arriba y abajo
+   del texto (--menu-py); el margen negativo deja el texto a la altura de la base del logo. */
+nav.menu {
+  --menu-py: 12px;                       /* cuánto sobresalen las líneas arriba y abajo */
+  --menu-px: clamp(16px, 2.5vw, 36px);   /* espacio entre el texto y la línea */
+  font-size: var(--menu-letra);
+  margin-left: auto;
+  margin-bottom: calc(-1 * var(--menu-py));
+}
+.menu-principal {
+  display: flex;
+  justify-content: flex-end;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.menu-principal > li + li { border-left: 1px solid var(--menu-linea); }
+.menu-principal > li > a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: var(--menu-py) var(--menu-px);
+  font-weight: 500;
+  color: var(--texto-menu);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+.menu-principal > li:first-child > a { padding-left: 0; }
+.menu-principal > li:last-child > a { padding-right: 0; }
+/* Página (o grupo de páginas) en la que está el visitante: el texto del menú en negro completo */
+.menu-principal > li > a[aria-current] { color: #000000; }
+/* Rojo mientras el cursor está encima (solo con mouse: en celular no hay cursor
+   y el rojo se quedaría pegado después de tocar) */
+@media (hover: hover) {
+  .menu-principal > li > a:hover { color: var(--menu-hover); }
+}
+.menu-principal > li > a:focus-visible { color: var(--menu-hover); }
+/* Blanco mientras se oprime */
+.menu-principal > li > a:active { color: var(--menu-oprimido); transition: none; }
+/* En celular: letra y espacios un poco más chicos para que quepa en un renglón */
+@media (max-width: 720px) {
+  :root { --menu-letra: min(1rem, 4.2vw); }
+  header .contenedor { padding: 0 16px 0 8px; } /* logo más a la izquierda: 8 px */
+  nav.menu {
+    --menu-py: 8px;
+    --menu-px: 2.6vw;
+    margin-top: calc(-1 * var(--menu-py));
+  }
+  .menu-principal > li > a { gap: 1.6vw; }
+}
+
+/* MENÚ DE SERVICIOS (se abre debajo del header, a todo lo ancho).
+   Con mouse se abre al pasar el cursor por "Servicios"; en celular, con el primer toque
+   (el segundo lleva a la página de Servicios). Sin JavaScript, "Servicios" lleva
+   directo a la página de Servicios. */
+.flecha {
+  width: 0.45em;
+  height: 0.45em;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-0.15em) rotate(45deg);
+  transition: transform 0.2s;
+}
+.con-submenu.abierto .flecha { transform: translateY(0.15em) rotate(-135deg); }
+.megamenu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  padding: 32px var(--header-lados) 28px;
+  background: var(--header-fondo);
+  border-top: 1px solid var(--gris-nosotros);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.12);
+  font-size: 1rem;
+  line-height: 1.45;
+  white-space: normal;
+  text-align: left;
+}
+.con-submenu.abierto .megamenu { display: block; }
+.sin-js .con-submenu:focus-within .megamenu { display: block; }
+@media (hover: hover) {
+  .sin-js .con-submenu:hover .megamenu { display: block; }
+}
+.megamenu-columnas {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px 40px;
+}
+.megamenu-tipo {
+  margin: 0 0 6px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--texto-gris);
+}
+.megamenu a { text-decoration: none; transition: color 0.2s; }
+.megamenu-titulo {
+  display: block;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: #000000;
+}
+.megamenu-desc {
+  margin: 6px 0 0;
+  font-size: 0.9375rem;
+  color: var(--texto-gris);
+}
+.megamenu-lista {
+  display: grid;
+  gap: 6px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.megamenu-lista a {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--texto-menu);
+}
+.megamenu-pie {
+  margin: 24px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--gris-nosotros);
+}
+.megamenu-pie a { font-weight: 500; color: var(--rojo-a2); }
+@media (hover: hover) {
+  .megamenu a:hover { color: var(--menu-hover); }
+  .megamenu-pie a:hover { color: #000000; }
+}
+.megamenu a:focus-visible { color: var(--menu-hover); }
+@media (max-width: 1000px) {
+  .megamenu-columnas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .megamenu { padding: 20px 16px; }
+  .megamenu-columnas { grid-template-columns: 1fr; gap: 18px; }
+  .megamenu-desc { display: none; }
+  .megamenu-lista { grid-template-columns: 1fr 1fr; gap: 8px 16px; }
+  .megamenu-lista a { display: block; padding: 2px 0; }
+}
+
+/* BOTONES Y ENLACES COMUNES */
+/* Botón: rojo oficial con texto blanco (contraste 5.1:1); negro con el cursor encima */
+.boton {
+  display: inline-block;
+  padding: 14px 32px;
+  font: inherit;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #ffffff;
+  text-decoration: none;
+  background: var(--rojo-a2);
+  border: 1px solid var(--rojo-a2);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+@media (hover: hover) {
+  .boton:hover { background: #000000; border-color: #000000; }
+}
+.boton:focus-visible { outline: 2px solid #000000; outline-offset: 3px; }
+.boton:active { background: var(--footer-fondo); border-color: var(--footer-fondo); transition: none; }
+.boton[disabled] { opacity: 0.6; cursor: progress; }
+.boton-secundario {
+  margin-top: 16px;
+  color: #000000;
+  background: transparent;
+  border-color: #000000;
+}
+@media (hover: hover) {
+  .boton-secundario:hover { color: #ffffff; }
+}
+.boton-secundario:active { color: #ffffff; }
+/* "Ver todos…": texto negro con línea roja (el rojo sobre gris no se leería bien) */
+.enlace-mas {
+  display: inline-block;
+  font-weight: 500;
+  color: #000000;
+  text-decoration: none;
+  border-bottom: 2px solid var(--rojo-a2);
+  padding-bottom: 2px;
+  transition: color 0.2s;
+}
+@media (hover: hover) {
+  .enlace-mas:hover { color: var(--rojo-a2); }
+}
+.enlace-mas:focus-visible { outline: 2px solid #000000; outline-offset: 3px; }
+
+/* 2. MAIN */
+/* Página de inicio: las 5 secciones */
+.inicio > section {
+  min-height: 50vh;
+  display: flex;
+  align-items: center;
+  padding: 64px 0;
+}
+.inicio > section h2 { font-size: clamp(1.75rem, 5vw, 3rem); }
+.seccion-intro {
+  margin: 16px 0 32px;
+  max-width: 44rem;
+  font-size: 1.125rem;
+}
+.inicio .enlace-mas { margin-top: 32px; }
+
+#hero {
+  min-height: 80vh;
+  background: var(--gris-hero);
+  color: var(--texto-secciones);
+  text-align: center;
+}
+.etiqueta {
+  margin: 0 0 12px;
+  font-size: 1.25rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+#hero h1 {
+  font-size: clamp(2rem, 8vw, 4.5rem);
+  line-height: 1.1;
+  max-width: 14em;
+  margin: 0 auto;
+  text-wrap: balance;
+}
+#servicios { background: var(--gris-servicios); color: var(--texto-secciones); }
+#proyectos { background: var(--gris-proyectos); color: var(--texto-secciones); }
+#nosotros  { background: var(--gris-nosotros);  color: var(--texto-secciones); }
+#contacto  { background: var(--gris-contacto);  color: var(--texto-secciones); }
+
+/* Páginas interiores: encabezado con la ruta, título e introducción */
+.pagina-encabezado {
+  padding: 40px 0 64px;
+  background: var(--gris-hero);
+  color: var(--texto-secciones);
+}
+.migas ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin: 0 0 40px;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+.migas li + li::before { content: "›"; margin-right: 8px; color: rgba(0, 0, 0, 0.6); }
+.migas a { color: rgba(0, 0, 0, 0.8); text-decoration: none; }
+@media (hover: hover) {
+  .migas a:hover { color: #000000; text-decoration: underline; }
+}
+.migas [aria-current="page"] { color: #000000; }
+.pagina-encabezado .etiqueta { font-size: 1rem; }
+.pagina-encabezado h1 {
+  max-width: 18em;
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.pagina-intro {
+  max-width: 44rem;
+  margin: 20px 0 0;
+  font-size: clamp(1.125rem, 2vw, 1.3125rem);
+  text-wrap: pretty;
+}
+.pagina-encabezado .boton { margin-top: 32px; }
+
+/* Bloques de contenido de las páginas interiores (blanco y gris, alternados) */
+.bloque { padding: 64px 0; background: #ffffff; }
+.bloque-gris { background: var(--gris-contacto); }
+.bloque h2 { margin-bottom: 24px; font-size: clamp(1.5rem, 3.5vw, 2.25rem); line-height: 1.2; }
+.bloque-intro {
+  max-width: 44rem;
+  margin: -8px 0 32px;
+  font-size: 1.125rem;
+  text-wrap: pretty;
+}
+.bloque-intro:last-child { margin-bottom: 0; }
+.dos-columnas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+}
+.dos-columnas h2 { font-size: clamp(1.375rem, 3vw, 1.75rem); }
+/* Lista con cuadritos rojos */
+.lista-puntos {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 1.0625rem;
+}
+.lista-puntos li { position: relative; padding-left: 24px; }
+.lista-puntos li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 8px;
+  height: 8px;
+  background: var(--rojo-a2);
+}
+.nota { margin: 24px 0 0; font-size: 0.9375rem; color: var(--texto-gris); }
+.subtitulo { margin: 40px 0 12px; font-size: 1.125rem; letter-spacing: -0.01em; }
+/* Aviso de que algo es provisional: caja blanca con línea roja */
+.aviso-provisional {
+  max-width: 46rem;
+  margin: 0 0 32px;
+  padding: 12px 16px;
+  background: #ffffff;
+  border-left: 4px solid var(--rojo-a2);
+}
+
+/* Pasos de "Cómo trabajamos" */
+.pasos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: paso;
+}
+.pasos li {
+  counter-increment: paso;
+  padding-top: 16px;
+  border-top: 2px solid #000000;
+}
+.pasos li::before {
+  content: counter(paso, decimal-leading-zero);
+  display: block;
+  margin-bottom: 8px;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--rojo-a2);
+}
+.pasos h3 { margin-bottom: 6px; font-size: 1.125rem; letter-spacing: -0.01em; }
+.pasos p { margin: 0; }
+
+/* Tarjetas (servicios, especialidades y proyectos). Toda la tarjeta es un enlace. */
+.tarjetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: 20px;
+}
+.tarjetas-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.tarjeta {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 28px 24px 24px;
+  background: #ffffff;
+  border: 1px solid var(--linea-suave);
+  border-top: 4px solid #000000;
+  transition: border-color 0.2s;
+}
+.tarjeta-tipo {
+  margin: 0 0 8px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--texto-gris);
+}
+.tarjeta h3 { margin-bottom: 10px; font-size: 1.25rem; line-height: 1.25; letter-spacing: -0.01em; }
+.tarjeta h3 a { color: inherit; text-decoration: none; transition: color 0.2s; }
+.tarjeta h3 a::after { content: ""; position: absolute; inset: 0; } /* toda la tarjeta es clicable */
+.tarjeta h3 a:focus-visible { outline: none; }
+.tarjeta:focus-within { outline: 2px solid #000000; outline-offset: 3px; }
+.tarjeta p { margin: 0 0 16px; }
+.tarjeta-mas { margin-top: auto; font-weight: 500; color: var(--rojo-a2); }
+@media (hover: hover) {
+  .tarjeta:has(h3 a):hover { border-top-color: var(--rojo-a2); }
+  .tarjeta:hover h3 a { color: var(--rojo-a2); }
+}
+/* Etiquetas pequeñas (especialidades, líneas de un proyecto) */
+.chips {
+  position: relative;
+  z-index: 1; /* encima del enlace de la tarjeta, para poder tocarlas */
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+.chips a, .chips span {
+  display: inline-block;
+  padding: 3px 10px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--texto-suave);
+  text-decoration: none;
+  background: #ffffff;
+  border: 1px solid var(--campo-borde);
+  border-radius: 2px;
+  transition: color 0.2s, border-color 0.2s;
+}
+@media (hover: hover) {
+  .chips a:hover { color: var(--rojo-a2); border-color: var(--rojo-a2); }
+}
+.chips a:focus-visible { outline: 2px solid #000000; outline-offset: 2px; }
+
+/* Lugar para una foto o un video que todavía no llega */
+.medio-provisional {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  padding: 24px;
+  background: var(--gris-proyectos);
+  border: 1px dashed var(--campo-borde);
+  color: var(--texto-gris);
+  font-weight: 500;
+  text-align: center;
+}
+
+/* Llamado a la acción al final de cada página */
+.llamado { padding: 64px 0; background: var(--gris-nosotros); text-align: center; }
+.llamado h2 { margin-bottom: 12px; font-size: clamp(1.5rem, 3.5vw, 2.25rem); }
+.llamado p { max-width: 38rem; margin: 0 auto 28px; font-size: 1.125rem; }
+.llamado-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 20px 32px;
+}
+
+/* PROYECTOS: filtros y tarjetas */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 32px;
+}
+.filtro {
+  padding: 8px 16px;
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--texto-suave);
+  background: #ffffff;
+  border: 1px solid var(--campo-borde);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s, background-color 0.2s;
+}
+@media (hover: hover) {
+  .filtro:hover { color: var(--rojo-a2); border-color: var(--rojo-a2); }
+}
+.filtro:focus-visible { outline: 2px solid #000000; outline-offset: 2px; }
+.filtro[aria-pressed="true"] { color: #ffffff; background: #000000; border-color: #000000; }
+.filtros-cuenta { margin-left: 8px; font-size: 0.9375rem; color: var(--texto-gris); }
+/* Tarjeta de proyecto (sin enlace mientras no haya página de cada proyecto) */
+.proyecto {
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border: 1px solid var(--linea-suave);
+}
+.proyecto-foto {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  background: var(--gris-hero); /* más oscuro que el fondo de la sección Proyectos del inicio */
+  color: rgba(0, 0, 0, 0.75);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+.proyecto-cuerpo { display: flex; flex-direction: column; flex: 1; padding: 20px 20px 4px; }
+.proyecto h3 { font-size: 1.125rem; margin-bottom: 4px; }
+.proyecto-sector { margin: 0 0 12px; font-size: 0.9375rem; color: var(--texto-gris); }
+.proyecto .chips { margin-top: auto; }
+
+@media (max-width: 1000px) {
+  .tarjetas-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pasos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .pagina-encabezado { padding: 28px 0 48px; }
+  .migas ol { margin-bottom: 28px; }
+  .bloque, .llamado { padding: 48px 0; }
+  .dos-columnas { grid-template-columns: 1fr; gap: 40px; }
+  .tarjetas-4, .pasos { grid-template-columns: 1fr; }
+  .pasos { gap: 24px; }
+  .inicio > section { padding: 48px 0; }
+}
+
+/* FORMULARIO DE CONTACTO (sección Contacto del inicio) */
+.contacto-intro {
+  margin: 16px 0 32px;
+  max-width: 40rem;
+  font-size: 1.125rem;
+}
+.formulario {
+  display: grid;
+  grid-template-columns: 1fr 1fr;   /* nombre, interés y mensaje a lo ancho; correo y teléfono lado a lado */
+  gap: 20px 24px;
+  max-width: 46rem;
+}
+.campo-ancho { grid-column: 1 / -1; }
+.campo label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+.campo input,
+.campo select,
+.campo textarea {
+  display: block;
+  width: 100%;
+  padding: 12px 14px;
+  font: inherit;
+  font-size: 1rem; /* 16 px: en iPhone evita que la página se acerque al escribir */
+  color: var(--texto-secciones);
+  background: var(--campo-fondo);
+  border: 1px solid var(--campo-borde);
+  border-radius: 2px;
+  transition: border-color 0.2s;
+}
+/* Lista de "¿Qué te interesa?": con una flecha propia para que se vea igual en todos los equipos */
+.campo select {
+  padding-right: 44px;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  cursor: pointer;
+}
+.campo textarea { min-height: 9rem; resize: vertical; }
+/* Campo en el que se está escribiendo: línea roja */
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+  border-color: var(--rojo-a2);
+  outline: 1px solid var(--rojo-a2);
+  outline-offset: 0;
+}
+/* Campo con un dato que falta o está mal: línea roja y aviso debajo */
+.campo [aria-invalid="true"] { border-color: var(--rojo-a2); }
+.campo-error {
+  margin: 6px 0 0;
+  color: var(--rojo-a2);
+  font-size: 0.9375rem;
+}
+.campo-error:empty { display: none; }
+/* Campo trampa contra spam: fuera de la pantalla */
+.campo-trampa {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.formulario-pie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+}
+.aviso-privacidad {
+  flex: 1 1 22rem;
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--texto-suave);
+}
+.aviso-privacidad a { color: inherit; transition: color 0.2s; }
+@media (hover: hover) {
+  .aviso-privacidad a:hover { color: var(--rojo-a2); }
+}
+/* Aviso general (por ejemplo, sin conexión): caja blanca con línea roja */
+.formulario-estado {
+  margin: 0;
+  padding: 12px 16px;
+  background: var(--campo-fondo);
+  border-left: 4px solid var(--rojo-a2);
+}
+.formulario-estado:empty { padding: 0; border: 0; } /* vacío pero presente, para lectores de pantalla */
+/* Mensaje de "Gracias" después de enviar */
+.formulario-gracias {
+  max-width: 46rem;
+  padding: 24px;
+  background: var(--campo-fondo);
+  border-left: 4px solid var(--footer-fondo);
+}
+.formulario-gracias:focus { outline: none; }
+.formulario-gracias p { margin: 0; }
+.formulario-gracias .gracias-titulo {
+  margin-bottom: 4px;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+@media (max-width: 720px) {
+  .formulario { grid-template-columns: 1fr; }
+  .formulario-pie .boton { width: 100%; }
+}
+
+/* 3. FOOTER */
+footer {
+  background: var(--footer-fondo);
+  color: var(--texto-claro);
+  padding: 56px 0;
+  font-size: clamp(1.0625rem, 1.8vw, 1.375rem);
+  line-height: 1.5;
+}
+footer p { margin: 0; }
+footer a { color: inherit; }
+
+/* Acomodo en computadora: dos columnas, casi todo a la derecha;
+   arriba a la izquierda, los enlaces a las líneas de negocio */
+.pie {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas:
+    "enlaces marca"
+    "redes   direccion"
+    "legal   legal";
+  row-gap: 64px;
+  column-gap: 32px;
+}
+.pie-marca {
+  grid-area: marca;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+}
+/* Logo del footer: el mismo hexágono rojo A2 del ícono del navegador (barrita roja),
+   delineado por fuera con una línea blanca de ≈1 px (en total 102 px de alto).
+   Interior blanco; el resto del fondo, transparente.
+   La imagen está al triple (264 × 306 px) para verse nítida en pantallas de alta definición. */
+.pie-logo {
+  display: block;
+  height: 102px;
+  width: auto;
+  margin-bottom: 32px;
+}
+.pie-nombre {
+  color: var(--footer-rojo);
+  font-size: clamp(1.375rem, 2.6vw, 1.875rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.pie-lema { margin-top: 4px; }
+
+/* Enlaces rápidos a las líneas de negocio y a las páginas */
+.pie-enlaces { grid-area: enlaces; align-self: start; }
+.pie-enlaces ul {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pie-redes { grid-area: redes; align-self: start; }
+.pie-redes ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+.pie-redes a {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--footer-icono);
+  transition: background-color 0.2s;
+}
+.pie-redes a:hover, .pie-redes a:focus-visible { background: var(--footer-icono-hover); }
+.pie-redes svg { width: 28px; height: 28px; fill: var(--footer-fondo); }
+/* El logo de Facebook ya es un círculo: se dibuja completo en gris */
+.pie-redes a.red-facebook { background: none; }
+.pie-redes a.red-facebook svg { width: 56px; height: 56px; fill: var(--footer-icono); transition: fill 0.2s; }
+.pie-redes a.red-facebook:hover svg, .pie-redes a.red-facebook:focus-visible svg { fill: var(--footer-icono-hover); }
+
+.pie-direccion {
+  grid-area: direccion;
+  font-style: normal;
+  text-align: right;
+}
+/* Teléfono y correo: se pueden tocar para llamar o escribir */
+.pie-direccion a { white-space: nowrap; }
+
+.pie-legal { grid-area: legal; text-align: right; }
+.pie-legal .pie-descripcion {
+  max-width: clamp(40rem, 68vw, 52rem); /* el mismo ancho que antes */
+  margin-left: auto;
+  text-wrap: pretty;
+}
+.pie-legal .pie-copy { margin-top: 16px; }
+
+/* Textos del footer con las mismas características del texto del menú del header:
+   mismo tamaño (--menu-letra), Medium (500) y al 80 % (en blanco por el fondo oscuro).
+   No aplica al nombre en rojo ni a la frase debajo de los íconos de redes. */
+.pie-lema,
+.pie-enlaces,
+.pie-direccion,
+.pie-legal .pie-descripcion,
+.pie-legal .pie-copy {
+  font-size: var(--menu-letra);
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--footer-texto-menu);
+}
+/* Enlaces del footer, como el menú: rojo con el cursor encima
+   (solo con mouse) y blanco mientras se oprime */
+.pie-enlaces a, .pie-direccion a, .pie-legal a { text-decoration: none; transition: color 0.2s; }
+@media (hover: hover) {
+  .pie-enlaces a:hover, .pie-direccion a:hover, .pie-legal a:hover { color: var(--menu-hover); }
+}
+.pie-enlaces a:focus-visible, .pie-direccion a:focus-visible, .pie-legal a:focus-visible { color: var(--menu-hover); }
+.pie-enlaces a:active, .pie-direccion a:active, .pie-legal a:active { color: var(--menu-oprimido); transition: none; }
+
+/* Acomodo en celular: una sola columna, centrada */
+@media (max-width: 720px) {
+  footer { padding: 48px 0; }
+  .pie {
+    grid-template-columns: 1fr;
+    grid-template-areas: "marca" "direccion" "redes" "enlaces" "legal";
+    row-gap: 40px;
+    text-align: center;
+  }
+  .pie-marca { align-items: center; text-align: center; }
+  .pie-logo { margin-bottom: 24px; }
+  .pie-direccion, .pie-legal { text-align: center; }
+  .pie-legal .pie-descripcion { margin: 0 auto; }
+  .pie-redes ul { justify-content: center; gap: 12px; }
+  /* En celular, "Suscribir" va en su propia línea, sin la barra */
+  .pie-separador { display: none; }
+  .pie-legal .pie-copy a { display: block; margin-top: 4px; }
+}
