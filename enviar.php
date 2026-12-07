@@ -2,19 +2,37 @@
 /*
  * FORMULARIO DE CONTACTO DE A2ICD
  * Recibe los datos de la sección Contacto (nombre, correo, teléfono, interés y mensaje)
- * y los envía por correo con PHPMailer, por el SMTP de Titan:
+ * y los envía por correo con PHPMailer, por el SMTP de Google Workspace
+ * (desde el 7 dic 2026; antes era Titan de Hostinger):
  * se envían DESDE sender@a2icd.com y llegan A info@a2icd.com.
+ *
+ * IMPORTANTE: la cuenta que envía NO puede ser la misma que recibe info@a2icd.com
+ * (por ejemplo, si info@ es alias de hector.quintanilla@ y se envía con la cuenta
+ * de hector.quintanilla@). Gmail no pone en la bandeja de entrada lo que uno se
+ * manda a sí mismo o a su propio alias: lo deja solo en "Enviados".
  *
  * LA CONTRASEÑA NO ESTÁ AQUÍ: el repositorio es público. Está en un archivo
  * privado, fuera de public_html (no se puede abrir desde el navegador):
  *
  *   /home/u807517947/domains/a2icd.com/privado/formulario.php
  *
- * con este contenido (solo se cambia la contraseña):
+ * Opción A (cuenta propia sender@a2icd.com en Google Workspace, con verificación
+ * en 2 pasos y una contraseña de aplicación de 16 letras):
  *
  *   <?php
  *   return [
- *       'smtp_contrasena' => 'LA-CONTRASEÑA-DE-sender@a2icd.com',
+ *       'smtp_contrasena' => 'abcd efgh ijkl mnop',  // contraseña de aplicación de sender@
+ *   ];
+ *
+ * Opción B (sin licencia extra: servicio de relay SMTP de Google Workspace,
+ * configurado en la Consola del administrador con "Solo direcciones de mis dominios"
+ * y "Requerir autenticación SMTP"; sender@a2icd.com no necesita existir):
+ *
+ *   <?php
+ *   return [
+ *       'smtp_servidor'   => 'smtp-relay.gmail.com',
+ *       'smtp_usuario'    => 'hector.quintanilla@a2icd.com',
+ *       'smtp_contrasena' => 'abcd efgh ijkl mnop',  // contraseña de aplicación de ese usuario
  *   ];
  *
  * Ese archivo también puede cambiar cualquier otro ajuste de $AJUSTES
@@ -41,8 +59,8 @@ const LIMITES = [
     'por_persona_hora' => 5,   // mensajes por persona en una hora
     'total_hora'       => 20,  // mensajes de todo el sitio en una hora
     'total_dia'        => 60,  // mensajes de todo el sitio en 24 horas
-    // Titan permite 50 por hora y 300 al día desde sender@a2icd.com; con estos topes
-    // un ataque de spam no llena info@a2icd.com ni agota los envíos del buzón.
+    // Google Workspace permite 2,000 al día por cuenta (10,000 por el relay); con estos
+    // topes un ataque de spam no llena info@a2icd.com ni pone en riesgo la cuenta.
 ];
 
 const LARGO_MAXIMO = [
@@ -65,12 +83,13 @@ const INTERESES = [
 ];
 
 $AJUSTES = [
-    'smtp_servidor'    => 'smtp.titan.email',
+    'smtp_servidor'    => 'smtp.gmail.com',    // Google Workspace ('smtp-relay.gmail.com' en la opción B)
     'smtp_puerto'      => 465,
     'smtp_seguridad'   => 'ssl',   // 'ssl' (puerto 465), 'tls' (587) o '' (solo pruebas)
     'smtp_autenticar'  => true,
-    'smtp_usuario'     => 'sender@a2icd.com',  // buzón que envía
-    'smtp_contrasena'  => '',                  // va en el archivo privado
+    'smtp_usuario'     => 'sender@a2icd.com',  // cuenta de Google Workspace que inicia sesión
+    'smtp_contrasena'  => '',                  // contraseña de aplicación; va en el archivo privado
+    'smtp_helo'        => 'a2icd.com',         // nombre con el que se presenta el servidor (lo pide el relay de Google)
     'remitente'        => 'sender@a2icd.com',
     'remitente_nombre' => 'Sitio web A2ICD',
     'destinatario'     => 'info@a2icd.com',    // buzón que recibe los mensajes
@@ -242,7 +261,7 @@ if ($errores) {
     responder(422, false, 'Revisa los datos marcados.', $errores);
 }
 
-/* ---------- Ajustes privados (contraseña de sender@a2icd.com) ---------- */
+/* ---------- Ajustes privados (contraseña de aplicación de Google) ---------- */
 
 $archivo_privado = $PRIVADO !== null ? $PRIVADO . '/formulario.php' : null;
 if ($archivo_privado === null || !is_file($archivo_privado)) {
@@ -255,6 +274,13 @@ if (!is_array($privados)) {
     responder(500, false, 'Por ahora no pudimos enviar tu mensaje. Por favor, ' . CONTACTO_RESPALDO . '.');
 }
 $AJUSTES = array_merge($AJUSTES, array_intersect_key($privados, $AJUSTES));
+
+// Google muestra la contraseña de aplicación en 4 grupos ("abcd efgh ijkl mnop"):
+// se aceptan con o sin espacios.
+$ES_GOOGLE = (bool) preg_match('/(^|\.)gmail\.com$/i', (string) $AJUSTES['smtp_servidor']);
+if ($ES_GOOGLE) {
+    $AJUSTES['smtp_contrasena'] = preg_replace('/\s+/', '', (string) $AJUSTES['smtp_contrasena']);
+}
 
 if (($AJUSTES['smtp_autenticar'] && $AJUSTES['smtp_contrasena'] === '')
     || !PHPMailer::validateAddress((string) $AJUSTES['destinatario'])) {
@@ -351,8 +377,12 @@ try {
     $correo_salida->Host     = (string) $AJUSTES['smtp_servidor'];
     $correo_salida->Port     = (int) $AJUSTES['smtp_puerto'];
     $correo_salida->Timeout  = 20;
+    $correo_salida->getSMTPInstance()->Timelimit = 30; // si el servidor no contesta, no esperar 5 minutos
     $correo_salida->CharSet  = PHPMailer::CHARSET_UTF8;
     $correo_salida->XMailer  = ' ';
+    if ((string) $AJUSTES['smtp_helo'] !== '') {
+        $correo_salida->Hostname = (string) $AJUSTES['smtp_helo']; // EHLO y Message-ID
+    }
     if ($AJUSTES['smtp_seguridad'] === 'ssl') {
         $correo_salida->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
     } elseif ($AJUSTES['smtp_seguridad'] === 'tls') {
@@ -376,7 +406,21 @@ try {
 
     $correo_salida->send();
 } catch (PHPMailerException $e) {
-    error_log('Formulario A2ICD: no se pudo enviar: ' . $correo_salida->ErrorInfo);
+    // Pista en español para el registro de errores (sin datos del visitante).
+    $error = $correo_salida->ErrorInfo;
+    $pista = '';
+    if (stripos($error, 'authenticate') !== false || strpos($error, '535') !== false) {
+        $pista = ' → Google no aceptó el usuario o la contraseña: usa una contraseña de aplicación'
+            . ' (16 letras) de ' . $AJUSTES['smtp_usuario'] . ', que necesita la verificación en 2 pasos activa.'
+            . ' Si se cambió la contraseña normal de esa cuenta, hay que crear otra contraseña de aplicación.';
+    } elseif (stripos($error, 'connect') !== false) {
+        $pista = ' → No se pudo conectar con ' . $AJUSTES['smtp_servidor'] . ':' . $AJUSTES['smtp_puerto']
+            . ' (revisa servidor, puerto y seguridad).';
+    } elseif (stripos($error, 'relay') !== false || strpos($error, '550') !== false) {
+        $pista = ' → Google no permitió enviar desde ' . $AJUSTES['remitente']
+            . ' (opción B: revisa la regla del relay SMTP en la Consola del administrador).';
+    }
+    error_log('Formulario A2ICD: no se pudo enviar: ' . $error . $pista);
     responder(502, false, 'No pudimos enviar tu mensaje. Intenta de nuevo en unos minutos o ' . CONTACTO_RESPALDO . '.');
 }
 
