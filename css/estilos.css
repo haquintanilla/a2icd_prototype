@@ -97,8 +97,8 @@ header .contenedor {
   align-items: flex-end; /* textos del menú abajo, a la altura de la base del logo */
   gap: 12px 32px;
 }
-/* Logo del header (PNG con fondo transparente, con "S.A. de C.V."): 100 px de alto (unos 271 px de ancho).
-   La imagen es más grande (1058 × 390 px) para que se vea nítida en pantallas de alta definición. */
+/* Logo del header (PNG con fondo transparente, hexágono rojo, con "S.A. de C.V."): 100 px de alto (unos 273 px de ancho).
+   La imagen es más grande (1065 × 390 px) para que se vea nítida en pantallas de alta definición. */
 .marca { display: block; line-height: 0; }
 .marca img { display: block; height: 100px; width: auto; }
 /* Menú alineado a la derecha (también en celular), con líneas divisorias verticales
