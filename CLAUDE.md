@@ -5,6 +5,7 @@
 - Publica **solo** en prototype.a2icd.com. Nunca publiques ni modifiques el dominio principal **a2icd.com**: ahí está el sitio WordPress en producción.
 - No toques **printlabs.com.mx** ni ningún otro sitio de la cuenta de Hostinger.
 - No cambies la configuración de publicación automática (dominio, carpeta o rama) sin confirmación explícita del usuario.
+- **`img/logo-a2-mantenimiento.png` lo usa la página de mantenimiento de a2icd.com** (`public_html/index.html`, fuera de este repositorio), como `prototype/img/logo-a2-mantenimiento.png?v=8`. No lo borres, muevas ni renombres; si lo cambias, sube el `?v=` también en esa página (con el conector de Hostinger y confirmación del usuario).
 
 ## Tipo de sitio
 - Sitio estático: HTML, CSS y JavaScript. Sin Node.js y sin paso de compilación.
