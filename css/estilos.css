@@ -30,6 +30,17 @@
   --texto-secciones: #000000;
   --texto-claro: #ffffff;
 
+  /* FONDO DE LA PÁGINA DE INICIO: qué tanto se ve el dibujo (0 = nada, 1 = completo).
+     Para que se note más o menos, cambia solo este número. */
+  --fondo-inicio-opacidad: 0.06;
+  /* Los mismos grises de las secciones del inicio, pero como negro translúcido: sobre
+     blanco dan exactamente el mismo tono y dejan ver el dibujo del fondo a través. */
+  --velo-hero: rgba(0, 0, 0, 0.259);      /* = #bdbdbd */
+  --velo-servicios: rgba(0, 0, 0, 0.2);   /* = #cccccc */
+  --velo-proyectos: rgba(0, 0, 0, 0.149); /* = #d9d9d9 */
+  --velo-nosotros: rgba(0, 0, 0, 0.098);  /* = #e6e6e6 */
+  --velo-contacto: rgba(0, 0, 0, 0.051);  /* = #f2f2f2 */
+
   /* Tarjetas, listas y textos secundarios de las páginas interiores */
   --linea-suave: #d9d9d9;
   --texto-gris: rgba(0, 0, 0, 0.65);
@@ -299,9 +310,33 @@ nav.menu {
 }
 .inicio .enlace-mas { margin-top: 32px; }
 
+/* Fondo del inicio: el dibujo de la tienda con estacionamiento, casi transparente,
+   debajo del header con el logo y en todo lo largo y ancho de la página (hasta el footer).
+   - Es una capa fija del tamaño de la ventana: al desplazarse, el dibujo se queda quieto y
+     el contenido pasa encima. Al agrandar o achicar la ventana se ajusta solo (cover):
+     siempre la llena, sin deformarse ni dejar huecos.
+   - No se usa background-attachment: fixed porque en iPhone y iPad no funciona
+     (Safari lo ignora y estira la imagen a todo el largo de la página).
+   - Alto 100lvh: el alto de la pantalla con las barras de Safari escondidas, para que la
+     imagen no cambie de tamaño ni deje un hueco cuando las barras aparecen o se esconden.
+   - 60 % a lo ancho: en celular (pantalla angosta) se ve la entrada principal de la tienda. */
+.inicio::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100vh;  /* navegadores anteriores */
+  height: 100lvh;
+  background: url("../img/fondo-inicio.jpg?v=1") 60% 60% / cover no-repeat;
+  opacity: var(--fondo-inicio-opacidad);
+  pointer-events: none;
+}
+
 #hero {
   min-height: 80vh;
-  background: var(--gris-hero);
+  background: var(--velo-hero);
   color: var(--texto-secciones);
   text-align: center;
 }
@@ -319,10 +354,10 @@ nav.menu {
   margin: 0 auto;
   text-wrap: balance;
 }
-#servicios { background: var(--gris-servicios); color: var(--texto-secciones); }
-#proyectos { background: var(--gris-proyectos); color: var(--texto-secciones); }
-#nosotros  { background: var(--gris-nosotros);  color: var(--texto-secciones); }
-#contacto  { background: var(--gris-contacto);  color: var(--texto-secciones); }
+#servicios { background: var(--velo-servicios); color: var(--texto-secciones); }
+#proyectos { background: var(--velo-proyectos); color: var(--texto-secciones); }
+#nosotros  { background: var(--velo-nosotros);  color: var(--texto-secciones); }
+#contacto  { background: var(--velo-contacto);  color: var(--texto-secciones); }
 
 /* Páginas interiores: encabezado con la ruta, título e introducción */
 .pagina-encabezado {

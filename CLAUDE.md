@@ -59,6 +59,7 @@ El sitio se organiza por **4 líneas de negocio**: proyecto ejecutivo integral, 
 ## Colores
 - **Rojo oficial de A2ICD: `#DE0000`** (el rojo del logo). Es el rojo que se debe usar en **todo** el sitio: textos, enlaces, botones, líneas, fondos y efectos al pasar el cursor.
 - En el CSS está como la variable `--rojo-a2`. Usa siempre `var(--rojo-a2)`; no escribas otros rojos (`#e40000`, `#e50100`, etc.).
+- **Fondo del inicio (desde el 8 dic 2026):** en `index.html` hay un dibujo casi transparente (`img/fondo-inicio.jpg`) detrás de las 5 secciones, en una capa fija (`.inicio::before`) que se ajusta a la ventana. Qué tanto se ve: `--fondo-inicio-opacidad` (0.06). Para que se asome, las secciones del inicio usan sus grises como negro translúcido (`--velo-hero`, etc., mismo tono sobre blanco); si les pones un color opaco, el dibujo deja de verse. No uses `background-attachment: fixed`: no funciona en iPhone ni iPad.
 
 ## Seguridad
 - Este repositorio es **público**: nunca guardes contraseñas, claves de API ni datos privados.
